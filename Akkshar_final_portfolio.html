@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academic Portfolio – Akkshar Ranjan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1b3a35;
+    --teal: #2a7c6f;
+    --teal-light: #d4ede9;
+    --teal-pale: #f0f8f7;
+    --rust: #c0512a;
+    --rust-light: #faeae3;
+    --white: #ffffff;
+    --off-white: #fdfcfa;
+    --text: #1c1c1c;
+    --muted: #5c5c5c;
+    --border: #dde8e7;
+    --surface: #eef5f4;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #e8eeee;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--off-white);
+  }
+
+  /* COVER */
+  .cover {
+    background: var(--forest);
+    color: var(--white);
+    padding: 72px 60px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover-accent-bar {
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px; height: 100%;
+    background: var(--rust);
+  }
+  .cover-dots {
+    position: absolute;
+    top: 40px; right: 56px;
+    display: grid;
+    grid-template-columns: repeat(5, 8px);
+    gap: 7px;
+  }
+  .cover-dots span {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.10);
+    display: block;
+  }
+  .cover-tag {
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.7);
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 5px 13px;
+    border-radius: 2px;
+    margin-bottom: 30px;
+    font-weight: 400;
+  }
+  .cover h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 54px;
+    font-weight: 600;
+    line-height: 1.1;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+  }
+  .cover .subtitle {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 44px;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+  }
+  .cover-rule {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+  .cover-rule-line { flex: 1; height: 1px; background: rgba(255,255,255,0.12); }
+  .cover-rule-dot { width: 6px; height: 6px; background: var(--rust); border-radius: 50%; flex-shrink: 0; }
+  .cover-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 40px;
+  }
+  .cover-meta-item label {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 3px;
+  }
+  .cover-meta-item span {
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 400;
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 52px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section:last-child { border-bottom: none; }
+  .section-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .section-num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: var(--white);
+    font-size: 9px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 500;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--forest);
+    margin-bottom: 30px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid var(--teal-light);
+  }
+
+  /* TOC */
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .toc-item:nth-child(odd) { padding-right: 24px; }
+  .toc-item:nth-child(even) { padding-left: 24px; border-left: 1px solid var(--border); }
+  .toc-item:nth-last-child(-n+2) { border-bottom: none; }
+  .toc-num { font-size: 10px; color: var(--rust); font-weight: 500; min-width: 20px; letter-spacing: 0.5px; }
+  .toc-name { flex: 1; color: var(--text); }
+
+  /* ABOUT */
+  .profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    gap: 32px;
+  }
+  .profile-text p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.85;
+    margin-bottom: 14px;
+  }
+  .profile-text p:last-child { margin-bottom: 0; }
+  .info-card {
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    border-left: 3px solid var(--teal);
+  }
+  .info-card:last-child { margin-bottom: 0; }
+  .info-card h4 {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .info-card p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .skill-group h4 {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--forest);
+    font-weight: 500;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 9px;
+    font-size: 12px;
+  }
+  .skill-bar-row .label { min-width: 120px; color: var(--muted); }
+  .skill-bar-track {
+    flex: 1; height: 3px;
+    background: var(--teal-light);
+    border-radius: 0;
+    overflow: hidden;
+  }
+  .skill-bar-fill { height: 100%; background: var(--teal); }
+  .skill-tag {
+    display: inline-block;
+    background: var(--teal-light);
+    color: #1b5a52;
+    font-size: 11px;
+    padding: 4px 11px;
+    border-radius: 2px;
+    margin: 3px 3px 3px 0;
+    font-weight: 400;
+  }
+
+  /* ACADEMIC WORK */
+  .work-item {
+    margin-bottom: 34px;
+    padding-bottom: 34px;
+    border-bottom: 1px solid var(--border);
+  }
+  .work-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .work-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 6px;
+  }
+  .work-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--forest);
+    line-height: 1.3;
+  }
+  .work-badge {
+    font-size: 10px;
+    background: var(--rust-light);
+    color: var(--rust);
+    border: 1px solid rgba(192,81,42,0.2);
+    padding: 3px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+    margin-left: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .work-meta { font-size: 11px; color: var(--teal); margin-bottom: 10px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; }
+  .work-desc { font-size: 13.5px; color: var(--muted); line-height: 1.8; }
+  .work-highlight {
+    background: var(--surface);
+    border-top: 2px solid var(--teal);
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 12px;
+    border-radius: 0 0 4px 4px;
+    font-style: italic;
+  }
+
+  /* CERTIFICATES */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .cert-card {
+    border: 1px solid var(--border);
+    background: var(--white);
+    border-radius: 6px;
+    padding: 16px 18px;
+    position: relative;
+  }
+  .cert-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--teal-light);
+    border-radius: 0 0 6px 6px;
+  }
+  .cert-card h4 { font-size: 13px; font-weight: 500; color: var(--forest); margin-bottom: 5px; }
+  .cert-card p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .cert-card .cert-date { font-size: 11px; color: var(--rust); margin-top: 8px; font-weight: 500; }
+
+  /* PROJECTS */
+  .project-item {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  .project-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .project-num-box {
+    width: 48px; height: 48px;
+    background: var(--surface);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--teal);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .project-content h4 { font-size: 14.5px; font-weight: 500; color: var(--forest); margin-bottom: 7px; }
+  .project-content p { font-size: 13px; color: var(--muted); line-height: 1.75; }
+  .project-tags { margin-top: 10px; }
+  .project-tag {
+    display: inline-block;
+    background: var(--teal-pale);
+    color: var(--teal);
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    margin-right: 5px;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  /* REFLECTION */
+  .reflection-pull {
+    background: var(--forest);
+    color: var(--white);
+    border-radius: 6px;
+    padding: 30px 34px 30px 50px;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .reflection-pull::before {
+    content: '\201C';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    color: rgba(42,124,111,0.4);
+    position: absolute;
+    top: 12px; left: 20px;
+    line-height: 1;
+  }
+  .reflection-pull p {
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: rgba(255,255,255,0.82);
+    font-style: italic;
+  }
+  .reflection-pull .author {
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(42,180,155,0.8);
+    margin-top: 14px;
+    display: block;
+    font-weight: 500;
+  }
+  .reflection-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .reflection-table th {
+    background: var(--surface);
+    color: var(--forest);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 500;
+    border-bottom: 2px solid var(--teal-light);
+  }
+  .reflection-table td {
+    padding: 11px 14px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.65;
+  }
+  .reflection-table tr:last-child td { border-bottom: none; }
+  .reflection-table tr:nth-child(even) td { background: #fafefe; }
+
+  /* CONCLUSION */
+  .conclusion {
+    background: var(--forest);
+    padding: 60px 64px;
+    text-align: center;
+    color: var(--white);
+  }
+  .conclusion-label {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 10px;
+  }
+  .conclusion-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+  .conclusion p {
+    max-width: 520px;
+    margin: 0 auto 14px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.85;
+    font-weight: 300;
+  }
+  .conclusion .thanks {
+    font-size: 12px;
+    color: rgba(42,180,155,0.75);
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    margin-bottom: 36px;
+    display: block;
+  }
+  .contact-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    overflow: hidden;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .contact-item {
+    flex: 1;
+    min-width: 120px;
+    padding: 14px 16px;
+    border-right: 1px solid rgba(255,255,255,0.12);
+    text-align: center;
+  }
+  .contact-item:last-child { border-right: none; }
+  .contact-item span {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(42,180,155,0.7);
+    margin-bottom: 5px;
+    font-weight: 500;
+  }
+  .contact-item div {
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+  }
+
+  /* FOOTER */
+  .footer {
+    background: #0f201d;
+    padding: 16px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer p { font-size: 11px; color: rgba(255,255,255,0.3); letter-spacing: 0.4px; }
+  .footer .code { font-size: 11px; color: rgba(42,180,155,0.6); font-weight: 500; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-accent-bar"></div>
+    <div class="cover-dots">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="cover-tag">Academic Portfolio</div>
+    <h1>Akkshar Ranjan</h1>
+    <div class="subtitle">B.Tech Computer Science Engineering — Vellore Institute of Technology, Vellore</div>
+    <div class="cover-rule">
+      <div class="cover-rule-line"></div>
+      <div class="cover-rule-dot"></div>
+      <div class="cover-rule-line"></div>
+    </div>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <label>Register Number</label>
+        <span>25BIT0148</span>
+      </div>
+      <div class="cover-meta-item">
+        <label>Course</label>
+        <span>BAENG101P – Technical English Communication Lab</span>
+      </div>
+      <div class="cover-meta-item">
+        <label>Faculty</label>
+        <span>Dr. Senguttuvan M</span>
+      </div>
+      <div class="cover-meta-item">
+        <label>Class / Section</label>
+        <span>BIT L3 — Semester II, 2024–25</span>
+      </div>
+      <div class="cover-meta-item">
+        <label>Topic</label>
+        <span>Creating a Portfolio</span>
+      </div>
+      <div class="cover-meta-item">
+        <label>Assessment</label>
+        <span>CAT-2 | CO1 | BT3 | 10 Marks</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <div class="section">
+    <div class="section-eyebrow">
+      <div class="section-label" style="margin-bottom:0;">Navigation</div>
+    </div>
+    <div class="section-title">Table of Contents</div>
+    <div class="toc-grid">
+      <div class="toc-item"><span class="toc-num">01</span><span class="toc-name">About Me &amp; Profile</span></div>
+      <div class="toc-item"><span class="toc-num">02</span><span class="toc-name">Skills</span></div>
+      <div class="toc-item"><span class="toc-num">03</span><span class="toc-name">Best Academic Work</span></div>
+      <div class="toc-item"><span class="toc-num">04</span><span class="toc-name">Certificates &amp; Participation</span></div>
+      <div class="toc-item"><span class="toc-num">05</span><span class="toc-name">Projects &amp; Activities</span></div>
+      <div class="toc-item"><span class="toc-num">06</span><span class="toc-name">Reflection</span></div>
+      <div class="toc-item" style="border-bottom:none;"><span class="toc-num">07</span><span class="toc-name">Conclusion &amp; Contact</span></div>
+    </div>
+  </div>
+
+  <!-- ABOUT ME -->
+  <div class="section">
+    <div class="section-eyebrow">
+      <div class="section-num">01</div>
+      <div class="section-label">About Me</div>
+    </div>
+    <div class="section-title">Profile</div>
+    <div class="profile-grid">
+      <div class="profile-text">
+        <p>I am Akkshar Ranjan, a second-semester student pursuing a Bachelor of Technology in Computer Science Engineering at Vellore Institute of Technology, Vellore. My technical interests span web development, artificial intelligence, and competitive programming. I am equally invested in developing the communication skills that transform good engineers into effective ones.</p>
+        <p>This semester, through BAENG101P, I have come to recognise that writing a clear technical report or presenting an idea confidently to an audience are skills just as essential as writing clean code. I have actively worked to improve both dimensions of my engineering education.</p>
+        <p>My long-term goal is to build a career in full-stack development or AI engineering, contributing to scalable technology solutions while communicating technical concepts clearly across disciplines and to non-technical stakeholders.</p>
+      </div>
+      <div>
+        <div class="info-card">
+          <h4>Academic Details</h4>
+          <p>Programme: B.Tech Information Technology<br>
+          Semester: II (2024–25)<br>
+          Specialisation: Core CSE<br>
+          CGPA (Sem I): 9.1 / 10</p>
+        </div>
+        <div class="info-card">
+          <h4>Interests &amp; Strengths</h4>
+          <p>Web development · Machine learning · Technical writing · Competitive programming · Open-source · UI/UX design</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="section">
+    <div class="section-eyebrow">
+      <div class="section-num">02</div>
+      <div class="section-label">Skills</div>
+    </div>
+    <div class="section-title">Technical &amp; Communication Skills</div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Communication Skills</h4>
+        <div class="skill-bar-row"><span class="label">Technical Writing</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:82%"></div></div></div>
+        <div class="skill-bar-row"><span class="label">Oral Presentation</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:75%"></div></div></div>
+        <div class="skill-bar-row"><span class="label">Written English</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:80%"></div></div></div>
+        <div class="skill-bar-row"><span class="label">Report Writing</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:78%"></div></div></div>
+      </div>
+      <div class="skill-group">
+        <h4>Programming Languages</h4>
+        <div class="skill-bar-row"><span class="label">Python</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div></div>
+        <div class="skill-bar-row"><span class="label">JavaScript</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:80%"></div></div></div>
+        <div class="skill-bar-row"><span class="label">C / C++</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:75%"></div></div></div>
+        <div class="skill-bar-row"><span class="label">HTML / CSS</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+      </div>
+      <div class="skill-group">
+        <h4>Tools &amp; Platforms</h4>
+        <div>
+          <span class="skill-tag">VS Code</span>
+          <span class="skill-tag">GitHub</span>
+          <span class="skill-tag">React.js</span>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">Google Colab</span>
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">Canva</span>
+          <span class="skill-tag">MS PowerPoint</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Soft Skills</h4>
+        <div class="skill-bar-row"><span class="label">Teamwork</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div></div>
+        <div class="skill-bar-row"><span class="label">Problem Solving</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:87%"></div></div></div>
+        <div class="skill-bar-row"><span class="label">Time Management</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:72%"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACADEMIC WORK -->
+  <div class="section">
+    <div class="section-eyebrow">
+      <div class="section-num">03</div>
+      <div class="section-label">Academic Work</div>
+    </div>
+    <div class="section-title">Best Academic Work</div>
+
+    <div class="work-item">
+      <div class="work-header">
+        <div class="work-title">Technical Report: Ethical Implications of AI in Autonomous Vehicles</div>
+        <div class="work-badge">Report</div>
+      </div>
+      <div class="work-meta">BAENG101P — Module 3 Assignment · February 2025</div>
+      <div class="work-desc">Authored a formal technical report examining the ethical and safety challenges posed by self-driving vehicle technology, with a focus on decision-making algorithms, liability frameworks, and regulatory gaps. The report followed professional documentation conventions including an executive summary, problem analysis, and policy recommendations. Particular care was taken to present a technically complex subject in language accessible to both engineering and non-engineering readers.</div>
+      <div class="work-highlight">Grade received: A+ &nbsp;|&nbsp; Feedback: "Outstanding clarity of argument. The executive summary alone demonstrates a mature command of professional technical writing."</div>
+    </div>
+
+    <div class="work-item">
+      <div class="work-header">
+        <div class="work-title">Article Review: Deep Learning Approaches in Natural Language Processing</div>
+        <div class="work-badge">Review</div>
+      </div>
+      <div class="work-meta">BAENG101P — Module 2 Task · January 2025</div>
+      <div class="work-desc">Critically reviewed a peer-reviewed ACL paper on transformer-based language models and their applications in sentiment analysis. The review evaluated the paper's research methodology, discussed the significance of its findings, identified limitations, and proposed directions for future work. This task sharpened the ability to engage with dense academic literature and synthesise key insights in a concise, well-structured format.</div>
+      <div class="work-highlight">Grade received: A &nbsp;|&nbsp; Feedback: "Critique is incisive and well-balanced. Demonstrates strong reading comprehension and the ability to evaluate research objectively."</div>
+    </div>
+
+    <div class="work-item">
+      <div class="work-header">
+        <div class="work-title">Oral Presentation: Blockchain Beyond Cryptocurrency</div>
+        <div class="work-badge">Presentation</div>
+      </div>
+      <div class="work-meta">BAENG101P — Module 4 Lab Task · March 2025</div>
+      <div class="work-desc">Delivered a seven-minute solo presentation demystifying blockchain technology for a general student audience, focusing on real-world applications in supply chain management, digital identity, and healthcare records. Visual aids were designed in Figma, using flowcharts and infographics to replace jargon-heavy explanations. The presentation was commended for its structure and the presenter's ability to field questions from non-technical peers with precision.</div>
+      <div class="work-highlight">Grade received: A+ &nbsp;|&nbsp; Feedback: "Exceptional delivery. Complex technology presented with genuine audience awareness and excellent use of visual simplification."</div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATES -->
+  <div class="section">
+    <div class="section-eyebrow">
+      <div class="section-num">04</div>
+      <div class="section-label">Certificates</div>
+    </div>
+    <div class="section-title">Certificates &amp; Participation</div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <h4>The Web Developer Bootcamp — Udemy</h4>
+        <p>Colt Steele's full-stack course covering HTML, CSS, JavaScript, Node.js, MongoDB, and REST APIs</p>
+        <div class="cert-date">Completed: October 2024</div>
+      </div>
+      <div class="cert-card">
+        <h4>HackVIT 2024 — Internal Hackathon</h4>
+        <p>24-hour hackathon — built a real-time collaborative study planner using React.js and Firebase. Ranked Top 10 of 60 teams.</p>
+        <div class="cert-date">Participation Certificate · October 2024</div>
+      </div>
+      <div class="cert-card">
+        <h4>NPTEL: Cloud Computing Fundamentals</h4>
+        <p>IIT Kharagpur — 8-week online certification<br>Score: 81 / 100 · Elite certificate awarded</p>
+        <div class="cert-date">December 2024</div>
+      </div>
+      <div class="cert-card">
+        <h4>VIT TechTalk Symposium — Best Poster Award</h4>
+        <p>School of Computing — annual technical symposium. Poster on AI traffic management selected as one of three Best Posters.</p>
+        <div class="cert-date">February 2025</div>
+      </div>
+      <div class="cert-card">
+        <h4>LeetCode — 300+ Problems Solved</h4>
+        <p>Competitive coding platform · 300+ problems across Easy, Medium and Hard · Monthly contest participant</p>
+        <div class="cert-date">Ongoing · Badge achieved January 2025</div>
+      </div>
+      <div class="cert-card">
+        <h4>Google Developer Student Club — Core Member</h4>
+        <p>VIT Vellore chapter · Co-organised 3 workshops on Flutter and Firebase for 80+ attendees</p>
+        <div class="cert-date">August 2024 – Present</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="section">
+    <div class="section-eyebrow">
+      <div class="section-num">05</div>
+      <div class="section-label">Projects</div>
+    </div>
+    <div class="section-title">Projects &amp; Activities</div>
+
+    <div class="project-item">
+      <div class="project-num-box">01</div>
+      <div class="project-content">
+        <h4>Mini Project: StudySync — Collaborative Study Planner (React + Firebase)</h4>
+        <p>Designed and developed a real-time web application that allows students to create shared study schedules, set reminders, and track task completion collaboratively. The application uses Firebase Realtime Database for live syncing and Firebase Authentication for user login. Fully documented with a technical report covering system architecture, component design, API flow, and a user testing summary — applying formal documentation skills from BAENG101P to a production-grade project.</p>
+        <div class="project-tags">
+          <span class="project-tag">React.js</span>
+          <span class="project-tag">Firebase</span>
+          <span class="project-tag">JavaScript</span>
+          <span class="project-tag">Technical Documentation</span>
+          <span class="project-tag">Solo Project</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-item">
+      <div class="project-num-box">02</div>
+      <div class="project-content">
+        <h4>Group Activity: Explaining AI Decision Trees to a Non-Technical Audience</h4>
+        <p>Participated in a BAENG101P lab activity where teams were assigned a machine learning concept to communicate to a non-engineering audience in under six minutes. My team chose decision trees and built an interactive physical demonstration using index cards to simulate a medical diagnosis scenario. I served as the narrator and designed the visual props. The activity underscored how careful choice of analogy and visual framing can make abstract algorithmic logic immediately intuitive.</p>
+        <div class="project-tags">
+          <span class="project-tag">Oral Communication</span>
+          <span class="project-tag">Visual Demonstration</span>
+          <span class="project-tag">Audience Adaptation</span>
+          <span class="project-tag">Team of 4</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-item">
+      <div class="project-num-box">03</div>
+      <div class="project-content">
+        <h4>Poster: AI-Driven Traffic Management System</h4>
+        <p>Designed and presented a technical poster at VIT TechTalk 2025 proposing an adaptive traffic signal system that uses computer vision and reinforcement learning to dynamically optimise signal timings based on real-time vehicle density. Created in Figma and Canva, targeting both technical and administrative audiences. Selected as one of three Best Posters at the symposium, affirming the ability to communicate a sophisticated AI concept in a visually accessible and persuasive format.</p>
+        <div class="project-tags">
+          <span class="project-tag">AI / Reinforcement Learning</span>
+          <span class="project-tag">Computer Vision</span>
+          <span class="project-tag">Figma</span>
+          <span class="project-tag">Best Poster Award</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REFLECTION -->
+  <div class="section">
+    <div class="section-eyebrow">
+      <div class="section-num">06</div>
+      <div class="section-label">Reflection</div>
+    </div>
+    <div class="section-title">Reflection</div>
+    <div class="reflection-pull">
+      <p>I came into this semester confident in my ability to code, but uncertain about my ability to explain what I was building and why it mattered. BAENG101P challenged that confidence in the best possible way. I have learned that communication is not a wrapper around technical work — it is part of the work itself. Every report, every presentation, every poster I produced this semester has made me a sharper thinker, not just a clearer writer.</p>
+      <span class="author">Akkshar Ranjan — Semester II Reflection</span>
+    </div>
+    <table class="reflection-table">
+      <thead>
+        <tr>
+          <th>Area</th>
+          <th>What I learned</th>
+          <th>What improved</th>
+          <th>What I still need to develop</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Technical Writing</td>
+          <td>How to structure a formal report with an executive summary, analysis, and audience-centred language</td>
+          <td>Precision and conciseness — writing more with fewer words</td>
+          <td>Writing long-form research proposals and academic papers with citations</td>
+        </tr>
+        <tr>
+          <td>Oral Presentation</td>
+          <td>How to adapt deeply technical content for a mixed audience using analogy, story, and visual support</td>
+          <td>Confidence, pacing, and managing Q&amp;A without drifting into jargon</td>
+          <td>Presenting under strict time limits without losing key ideas or rushing</td>
+        </tr>
+        <tr>
+          <td>Visual Design</td>
+          <td>Applying design principles in Figma and Canva to make technical posters information-dense yet readable</td>
+          <td>Hierarchy, whitespace, and choosing visuals that reinforce rather than decorate</td>
+          <td>Data visualisation for technical reports — learning Matplotlib and Tableau</td>
+        </tr>
+        <tr>
+          <td>Teamwork &amp; Collaboration</td>
+          <td>Dividing communication responsibilities and maintaining a consistent voice across a group deliverable</td>
+          <td>Coordinating effectively under deadlines and resolving disagreements on tone or structure</td>
+          <td>Providing written peer feedback that is specific and actionable rather than general</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CONCLUSION -->
+  <div class="conclusion">
+    <div class="conclusion-label">Section 07</div>
+    <div class="conclusion-title">Conclusion &amp; Contact</div>
+    <p>This portfolio documents my academic and communication development over Semester II of 2024–25. It brings together my best work from BAENG101P alongside the technical projects, co-curricular achievements, and certifications that have shaped my growth as an engineering student. I believe the combination of technical depth and clear communication is what distinguishes a good engineer — and I am committed to building both, every semester.</p>
+    <span class="thanks">Thank you for taking the time to review my portfolio.</span>
+    <div class="contact-row">
+      <div class="contact-item">
+        <span>Email</span>
+        <div>akkshar.ranjan2023@vitstudent.ac.in</div>
+      </div>
+      <div class="contact-item">
+        <span>Register No.</span>
+        <div>25BIT0148</div>
+      </div>
+      <div class="contact-item">
+        <span>Programme</span>
+        <div>B.Tech IT, VIT Vellore</div>
+      </div>
+      <div class="contact-item">
+        <span>GitHub</span>
+        <div>github.com/Akkshar</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>Akkshar Ranjan &nbsp;·&nbsp; 25BIT0148 &nbsp;·&nbsp; B.Tech IT, VIT Vellore</p>
+    <div class="code">BAENG101</div>
+  </div>
+
+</div>
+</body>
+</html>
